@@ -218,8 +218,7 @@ func (h *MultiUsersSvc) Login(c *gin.Context) {
 		q.UserIDParam: fmt.Sprint(user.ID),
 		q.UserParam:   user.Name,
 		q.RoleParam:   user.Role,
-		q.ExpireParam: fmt.Sprintf("%d", time.Now().Unix()+int64(ttl)),
-	})
+	}, time.Now().Add(time.Duration(ttl)*time.Second))
 	if err != nil {
 		c.JSON(q.ErrResp(c, 500, err))
 		return
@@ -554,7 +553,6 @@ func (h *MultiUsersSvc) getUserInfo(c *gin.Context) (map[string]string, error) {
 			q.UserIDParam: "",
 			q.UserParam:   "",
 			q.RoleParam:   "",
-			q.ExpireParam: "",
 		},
 	)
 	if err != nil {

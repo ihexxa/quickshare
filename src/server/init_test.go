@@ -3,15 +3,18 @@ package server
 import (
 	"bytes"
 	"context"
+	"encoding/base64"
 	"fmt"
 	"io"
 	"math/rand"
 	"os"
 	"strings"
 	"testing"
+	"time"
 
 	"github.com/ihexxa/gocfg"
 	"github.com/ihexxa/quickshare/src/depidx"
+	"go.uber.org/zap"
 )
 
 func TestInit(t *testing.T) {
@@ -228,6 +231,59 @@ func TestInit(t *testing.T) {
 				cfg.GrabString("ENV.DEFAULTADMIN"),
 				string(outputs[index:index+6]),
 			)
+		}
+	})
+
+	t.Run("random secret generation", func(t *testing.T) {
+		first, err := generateTokenSecret()
+		if err != nil {
+			t.Fatalf("failed to generate random secret: %v", err)
+		}
+		second, err := generateTokenSecret()
+		if err != nil {
+			t.Fatalf("failed to generate random secret: %v", err)
+		}
+		if first == "" || first == second {
+			t.Fatal("random secrets are empty or identical")
+		}
+
+		decoded, err := base64.RawURLEncoding.DecodeString(first)
+		if err != nil {
+			t.Fatalf("generated secret is not valid base64url: %v", err)
+		}
+		if len(decoded) != 32 {
+			t.Fatalf("generated secret has unexpected length: got %d bytes, want 32", len(decoded))
+		}
+	})
+
+	t.Run("blank gocfg secret handling", func(t *testing.T) {
+		t.Setenv("TOKENSECRET", "")
+
+		defaultCfg, err := DefaultConfig()
+		if err != nil {
+			t.Fatal(err)
+		}
+		cfg, err := gocfg.New(NewConfig()).Load(gocfg.JSONStr(defaultCfg))
+		if err != nil {
+			t.Fatal(err)
+		}
+
+		secret, ok := cfg.String("ENV.TOKENSECRET")
+		if !ok || secret != "" {
+			t.Fatalf("test setup did not produce blank gocfg secret: value=%q ok=%t", secret, ok)
+		}
+
+		tokenEncDec := NewIniter(cfg).initJWT(zap.NewNop().Sugar())
+		token, err := tokenEncDec.ToToken(map[string]string{
+			"uid":  "1",
+			"user": "test",
+			"role": "user",
+		}, time.Now().Add(time.Hour))
+		if err != nil {
+			t.Fatalf("blank secret did not generate a usable signing key: %v", err)
+		}
+		if token == "" {
+			t.Fatal("generated signing key produced an empty token")
 		}
 	})
 }
