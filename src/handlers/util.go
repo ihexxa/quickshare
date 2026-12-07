@@ -24,7 +24,6 @@ var (
 	PwdParam       = "pwd"
 	NewPwdParam    = "newpwd"
 	RoleParam      = "role"
-	ExpireParam    = "expire"
 	CaptchaIDParam = "capid"
 	TokenCookie    = "tk"
 	LastID         = "lid"
@@ -152,7 +151,6 @@ func GetUserInfo(tokenStr string, tokenEncDec cryptoutil.ITokenEncDec) (map[stri
 			UserIDParam: "",
 			UserParam:   "",
 			RoleParam:   "",
-			ExpireParam: "",
 		},
 	)
 	if err != nil {

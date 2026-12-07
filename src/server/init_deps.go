@@ -4,11 +4,13 @@ import (
 	"context"
 	"crypto/rand"
 	"crypto/sha1"
+	"encoding/base64"
 	"errors"
 	"fmt"
 	"io"
 	"os"
 	"path"
+	"strings"
 
 	"github.com/gin-gonic/gin"
 	"github.com/ihexxa/gocfg"
@@ -95,15 +97,22 @@ func (it *Initer) initLogger() *zap.SugaredLogger {
 	return zap.New(core).Sugar()
 }
 
+func generateTokenSecret() (string, error) {
+	b := make([]byte, 32)
+	if _, err := rand.Read(b); err != nil {
+		return "", err
+	}
+	return base64.RawURLEncoding.EncodeToString(b), nil
+}
+
 func (it *Initer) initJWT(logger *zap.SugaredLogger) cryptoutil.ITokenEncDec {
 	secret, ok := it.cfg.String("ENV.TOKENSECRET")
-	if !ok {
-		b := make([]byte, 32)
-		_, err := rand.Read(b)
+	if !ok || strings.TrimSpace(secret) == "" {
+		var err error
+		secret, err = generateTokenSecret()
 		if err != nil {
 			logger.Fatalf("make rand token error: %s", err)
 		}
-		secret = string(b)
 		logger.Info("warning: TOKENSECRET is not set, a random token is generated")
 	}
 
