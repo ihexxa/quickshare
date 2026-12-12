@@ -77,7 +77,13 @@ func TestEmbedStaticResponsesAreCompressedAndCached(t *testing.T) {
 		{
 			name:         "javascript bundle",
 			path:         "/js/embed-static-test.bundle.js",
-			cacheControl: "public, max-age=31536000",
+			cacheControl: "public, max-age=3600",
+			compressed:   true,
+		},
+		{
+			name:         "hashed vite worker",
+			path:         "/assets/upload.bg.worker-DOYG7wB7.js",
+			cacheControl: "public, max-age=3600",
 			compressed:   true,
 		},
 		{
