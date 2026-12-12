@@ -1,7 +1,6 @@
 import * as React from "react";
 
 import { initUploadMgr } from "../worker/upload_mgr";
-import BgWorker from "../worker/upload.bg.worker";
 import { FgWorker } from "../worker/upload.fg.worker";
 
 import { Env } from "../common/env";
@@ -26,7 +25,12 @@ export class StateMgr extends React.Component<Props, State, {}> {
 
   constructor(p: Props) {
     super(p);
-    const worker = window.Worker == null ? new FgWorker() : new BgWorker();
+    const worker =
+      window.Worker == null
+        ? new FgWorker()
+        : new Worker(new URL("../worker/upload.bg.worker.ts", import.meta.url), {
+            type: "module",
+          });
     initUploadMgr(worker);
     this.state = newState();
 
