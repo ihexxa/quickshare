@@ -16,13 +16,12 @@ import { errUploadMgr } from "../common/errors";
 import { ErrorLogger } from "../common/log_error";
 
 export interface IWorker {
-  onmessage: (event: MessageEvent) => void;
+  onmessage: ((event: MessageEvent) => void) | null;
   postMessage: (event: FileWorkerReq) => void;
 }
 
 export class UploadMgr {
   private cycle: number = 500;
-  private intervalID: number;
   private worker: IWorker;
   private infos = OrderedMap<string, UploadEntry>();
   private statusCb = (
@@ -251,7 +250,7 @@ export class UploadMgr {
   };
 }
 
-export let uploadMgr: UploadMgr = undefined;
+export let uploadMgr: UploadMgr = undefined!;
 export const initUploadMgr = (worker: IWorker): UploadMgr => {
   uploadMgr = new UploadMgr(worker);
   return uploadMgr;
