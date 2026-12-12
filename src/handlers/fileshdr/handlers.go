@@ -1222,8 +1222,10 @@ func (h *FileHandlers) SearchItems(c *gin.Context) {
 	results := []string{}
 	for pathname, count := range resultsMap {
 		if count >= len(keywords) {
-			if role == db.AdminRole ||
-				(role != db.AdminRole && strings.HasPrefix(pathname, userName)) {
+			parts := strings.SplitN(pathname, "/", 2)
+			belongsToUser := role != db.AdminRole && userName != "" && len(parts) == 2 && parts[0] == userName && parts[1] != ""
+			// Match the entire first path component so names such as "bob" do not match "bobby" or "bob2".
+			if role == db.AdminRole || belongsToUser {
 				results = append(results, pathname)
 			}
 		}

@@ -1,0 +1,8 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "commonjs",
+    "types": ["vite/client", "node", "jest"]
+  },
+  "include": ["./src/**/*", "vite.config.ts"]
+}

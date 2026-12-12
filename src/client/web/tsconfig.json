@@ -3,13 +3,15 @@
     "outDir": "./dist/",
     "sourceMap": true,
     "noImplicitAny": true,
-    "module": "commonjs",
-    "target": "es5",
+    "module": "esnext",
+    "target": "es2015",
     "jsx": "react",
     "esModuleInterop": true,
     "allowJs": true,
-    "lib": ["es5", "dom", "scripthost", "es2015.symbol"]
+    "moduleResolution": "node",
+    "types": ["vite/client", "node"],
+    "lib": ["es2015", "dom", "scripthost", "es2015.symbol"]
   },
-  "include": ["./src/**/*"],
-  "exclude": ["**/*.test.ts*"]
+  "include": ["./src/**/*", "vite.config.ts"],
+  "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }

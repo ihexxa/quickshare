@@ -1,12 +1,13 @@
 module github.com/ihexxa/quickshare
 
-go 1.25.0
+go 1.27.4
 
 require (
 	github.com/boltdb/bolt v1.3.1
 	github.com/dchest/captcha v0.0.0-20200903113550-03f5f0333e1f
 	github.com/gin-contrib/static v0.0.0-20200916080430-d45d9a37d28e
 	github.com/gin-gonic/gin v1.9.1
+	github.com/golang-jwt/jwt/v5 v5.4.0
 	github.com/ihexxa/fsearch v0.1.2
 	github.com/ihexxa/gocfg v0.0.1
 	github.com/ihexxa/multipart v0.0.0-20210916083128-8584a3f00d1d
@@ -16,7 +17,6 @@ require (
 	github.com/mattn/go-sqlite3 v1.14.15
 	github.com/natefinch/lumberjack v2.0.0+incompatible
 	github.com/parnurzeal/gorequest v0.2.16
-	github.com/robbert229/jwt v2.0.0+incompatible
 	github.com/robfig/cron/v3 v3.0.1
 	go.uber.org/zap v1.16.0
 	golang.org/x/crypto v0.52.0

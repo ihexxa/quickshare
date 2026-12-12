@@ -28,7 +28,7 @@ jobs:
       # Install runtimes
       - uses: actions/setup-go@v2
         with:
-          go-version: "^1.24.0"
+          go-version: "1.27.4"
       - uses: actions/setup-node@v2
         with:
           node-version: "24"
@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: |
           yarn
+      - name: Build frontend resources
+        run: |
+          yarn build:fe
       - name: Backend tests
         run: |
           go test ./...

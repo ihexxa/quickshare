@@ -4,13 +4,15 @@
     "src/client/web"
   ],
   "scripts": {
-    "build:fe": "yarn && bash scripts/copy_js.sh && webpack --config src/client/web/webpack.app.prod.js",
-    "client:dev": "yarn && bash scripts/copy_js_dev.sh && webpack --config src/client/web/webpack.app.dev.js --watch",
-    "start": "yarn build:fe && go run cmd/start/main.go -c `pwd`/configs/dev.yml",
+    "build:fe": "yarn && bash scripts/copy_js.sh && yarn --cwd src/client/web build",
+    "client:dev": "yarn && bash scripts/copy_js_dev.sh && yarn --cwd src/client/web build:dev",
+    "start": "NODE_OPTIONS=--max-old-space-size=2048 yarn build:fe && go run cmd/start/main.go -c `pwd`/configs/dev.yml",
     "server:dev": "go run cmd/start/main.go -c `pwd`/configs/dev.yml",
     "build": "yarn build:fe && bash scripts/build_be.sh",
     "build:docker": "docker build . -f Dockerfile_default -t hexxa/quickshare:latest",
-    "build:docker:heroku": "docker build . -t hexxa/quickshare:latest"
+    "build:docker:heroku": "docker build . -t hexxa/quickshare:latest",
+    "test": "yarn --cwd src/client/web test",
+    "test:watch": "yarn --cwd src/client/web test:watch"
   },
   "dependencies": {}
 }

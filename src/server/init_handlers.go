@@ -32,6 +32,7 @@ func (it *Initer) InitHandlers(deps *depidx.Deps) (*gin.Engine, error) {
 	// middlewares
 	router.Use(userHdrs.AuthN())
 	router.Use(userHdrs.APIAccessControl())
+	router.Use(qsstatic.Middleware())
 
 	publicPath, ok := it.cfg.String("Fs.PublicPath")
 	if !ok || publicPath == "" {

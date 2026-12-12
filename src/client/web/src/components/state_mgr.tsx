@@ -1,7 +1,6 @@
 import * as React from "react";
 
 import { initUploadMgr } from "../worker/upload_mgr";
-import BgWorker from "../worker/upload.bg.worker";
 import { FgWorker } from "../worker/upload.fg.worker";
 
 import { Env } from "../common/env";
@@ -15,6 +14,7 @@ import { SettingsClient } from "../client/settings";
 import { IUsersClient, IFilesClient, ISettingsClient } from "../client";
 import { loadingCtrl, ctrlOn, ctrlOff } from "../common/controls";
 import { CronJobs } from "../common/cron";
+import uploadWorkerUrl from "../worker/upload.bg.worker.ts?worker&url";
 
 export interface Props {}
 export interface State extends ICoreState {}
@@ -26,7 +26,12 @@ export class StateMgr extends React.Component<Props, State, {}> {
 
   constructor(p: Props) {
     super(p);
-    const worker = window.Worker == null ? new FgWorker() : new BgWorker();
+    const worker =
+      window.Worker == null
+        ? new FgWorker()
+        : new Worker(uploadWorkerUrl, {
+            type: "module",
+          });
     initUploadMgr(worker);
     this.state = newState();
 
