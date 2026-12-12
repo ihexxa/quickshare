@@ -89,6 +89,9 @@ func (h *MultiUsersSvc) APIAccessControl() gin.HandlerFunc {
 			return
 		} else if accessPath == "/" || // TODO: temporarily allow accessing static resources
 			accessPath == "/favicon.ico" ||
+			accessPath == "/index.html" ||
+			accessPath == "/manifest.json" ||
+			strings.HasPrefix(accessPath, "/assets") ||
 			strings.HasPrefix(accessPath, "/css") ||
 			strings.HasPrefix(accessPath, "/font") ||
 			strings.HasPrefix(accessPath, "/img") ||
