@@ -34,9 +34,9 @@ export default defineConfig(({ command, mode }) => {
       rollupOptions: {
         input: path.resolve(__dirname, "build/template", templateName),
         output: {
-          entryFileNames: "js/[name].bundle.js",
-          chunkFileNames: "js/[name].bundle.js",
-          assetFileNames: "assets/[name].[ext]",
+          entryFileNames: "js/[name]-[hash].bundle.js",
+          chunkFileNames: "js/[name]-[hash].bundle.js",
+          assetFileNames: "assets/[name]-[hash].[ext]",
         },
       },
     },
