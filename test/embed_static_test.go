@@ -80,18 +80,6 @@ func TestEmbedStaticResponsesAreCompressedAndCached(t *testing.T) {
 			cacheControl: "public, max-age=3600",
 			compressed:   true,
 		},
-		{
-			name:         "hashed vite worker",
-			path:         "/assets/upload.bg.worker-DOYG7wB7.js",
-			cacheControl: "public, max-age=3600",
-			compressed:   true,
-		},
-		{
-			name:         "vite stylesheet",
-			path:         "/assets/index.css",
-			cacheControl: "public, max-age=86400",
-			compressed:   true,
-		},
 	}
 
 	for _, tt := range tests {

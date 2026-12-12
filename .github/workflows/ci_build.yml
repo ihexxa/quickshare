@@ -36,6 +36,9 @@ jobs:
       - name: Install dependencies
         run: |
           yarn
+      - name: Build frontend resources
+        run: |
+          yarn build:fe
       - name: Backend tests
         run: |
           go test ./...
