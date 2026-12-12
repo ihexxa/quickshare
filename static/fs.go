@@ -125,7 +125,7 @@ func setCacheHeaders(c *gin.Context, path string) {
 	}
 
 	if strings.HasSuffix(name, ".bundle.js") || strings.HasSuffix(name, ".js") {
-		c.Header("Cache-Control", "public, max-age=31536000")
+		c.Header("Cache-Control", "public, max-age=3600")
 		return
 	}
 
