@@ -108,6 +108,7 @@ func isStaticPath(path string) bool {
 	path = strings.TrimSuffix(path, "/")
 	return path == "" ||
 		path == "/index.html" ||
+		strings.Contains(path, "/assets/") ||
 		strings.Contains(path, "/js/") ||
 		strings.Contains(path, "/css/") ||
 		strings.Contains(path, "/font/") ||
