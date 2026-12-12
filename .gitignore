@@ -6,6 +6,7 @@
 **/node_modules/*
 **/yarn-error
 **/static/public/js/*.js
+!static/public/js/embed-static-test.bundle.js
 **/static/public/index.html
 **/**/*.d.ts.map
 
