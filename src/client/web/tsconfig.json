@@ -13,5 +13,5 @@
     "lib": ["es2015", "dom", "scripthost", "es2015.symbol"]
   },
   "include": ["./src/**/*", "vite.config.ts"],
-  "exclude": ["**/*.test.ts*"]
+  "exclude": ["**/*.test.ts", "**/*.test.tsx"]
 }

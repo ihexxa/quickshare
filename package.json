@@ -10,7 +10,9 @@
     "server:dev": "go run cmd/start/main.go -c `pwd`/configs/dev.yml",
     "build": "yarn build:fe && bash scripts/build_be.sh",
     "build:docker": "docker build . -f Dockerfile_default -t hexxa/quickshare:latest",
-    "build:docker:heroku": "docker build . -t hexxa/quickshare:latest"
+    "build:docker:heroku": "docker build . -t hexxa/quickshare:latest",
+    "test": "yarn --cwd src/client/web test",
+    "test:watch": "yarn --cwd src/client/web test:watch"
   },
   "dependencies": {}
 }
