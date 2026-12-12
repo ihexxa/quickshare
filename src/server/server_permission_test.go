@@ -7,6 +7,7 @@ import (
 	"os"
 	"path/filepath"
 	"strconv"
+	"strings"
 	"testing"
 
 	"github.com/ihexxa/quickshare/src/client"
@@ -495,8 +496,16 @@ func TestPermissions(t *testing.T) {
 			assertResp(t, resp, errs, expectedCodes["Delete"], fmt.Sprintf("%s-%s", desc, "Delete"))
 			resp, _, errs = filesCl.Delete(targetPathFile)
 			assertResp(t, resp, errs, expectedCodes["DeleteTarget"], fmt.Sprintf("%s-%s", desc, "DeleteTarget"))
-			resp, _, errs = filesCl.SearchItems([]string{targetPathFile})
+			resp, searchResp, errs := filesCl.SearchItems([]string{targetPathFile})
 			assertResp(t, resp, errs, expectedCodes["SearchTarget"], fmt.Sprintf("%s-%s", desc, "SearchTarget"))
+			if requireAuth && user != "admin" && resp.StatusCode == http.StatusOK {
+				for _, pathname := range searchResp.Results {
+					parts := strings.SplitN(pathname, "/", 2)
+					if len(parts) != 2 || parts[0] != user || parts[1] == "" {
+						t.Fatalf("%s: search leaked path outside user home: %q", desc, pathname)
+					}
+				}
+			}
 
 			if requireAuth {
 				resp, _, errs := cl.Logout()
