@@ -119,3 +119,7 @@ func (s *Server) Shutdown() error {
 func (s *Server) depsFS() fs.ISimpleFS {
 	return s.deps.FS()
 }
+
+func (s *Server) Handler() http.Handler {
+	return s.server.Handler
+}
