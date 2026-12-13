@@ -35,17 +35,17 @@ jobs:
       - run: go version
       - name: Install dependencies
         run: |
-          yarn
+          npm install
       - name: Build frontend resources
         run: |
-          yarn build:fe
+          npm run build:fe
       - name: Backend tests
         run: |
           go test ./...
       - name: Frontend tests
         run: |
           cd ./src/client/web
-          yarn test
+          npm test
       - name: Build
         run: |
-          yarn build
+          npm run build
