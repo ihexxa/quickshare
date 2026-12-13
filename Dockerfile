@@ -1,6 +1,7 @@
 FROM node:lts AS build-fe
 ADD . /quickshare
 WORKDIR /quickshare
+RUN rm -rf package-lock.json node_modules src/client/web/node_modules
 RUN npm run build:fe
 
 FROM golang:1.27.4 AS build-be

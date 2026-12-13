@@ -4,8 +4,8 @@
     "src/client/web"
   ],
   "scripts": {
-    "build:fe": "npm install && bash scripts/copy_js.sh && npm --prefix src/client/web run build",
-    "client:dev": "npm install && bash scripts/copy_js_dev.sh && npm --prefix src/client/web run build:dev",
+    "build:fe": "npm install --include=optional && bash scripts/copy_js.sh && npm --prefix src/client/web run build",
+    "client:dev": "npm install --include=optional && bash scripts/copy_js_dev.sh && npm --prefix src/client/web run build:dev",
     "start": "NODE_OPTIONS=--max-old-space-size=2048 npm run build:fe && go run cmd/start/main.go -c `pwd`/configs/dev.yml",
     "server:dev": "go run cmd/start/main.go -c `pwd`/configs/dev.yml",
     "build": "npm run build:fe && bash scripts/build_be.sh",
