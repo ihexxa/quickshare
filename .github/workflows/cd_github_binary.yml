@@ -26,10 +26,10 @@ jobs:
       - run: go version
       - name: Install dependencies
         run: |
-          yarn
+          npm install
       - name: Build
         run: |
-          yarn build
+          npm run build
       - name: Upload artifacts
         uses: xresloader/upload-to-github-release@v1
         env:

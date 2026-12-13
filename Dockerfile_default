@@ -1,7 +1,7 @@
 FROM node:lts AS build-fe
 ADD . /quickshare
 WORKDIR /quickshare
-RUN yarn run build:fe
+RUN npm run build:fe
 
 FROM golang:1.27.4 AS build-be
 COPY --from=build-fe /quickshare /quickshare
