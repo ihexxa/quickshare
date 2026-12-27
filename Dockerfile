@@ -4,7 +4,7 @@ WORKDIR /quickshare
 RUN rm -rf package-lock.json node_modules src/client/web/node_modules
 RUN npm run build:fe
 
-FROM golang:1.27.4 AS build-be
+FROM golang:1.27.5 AS build-be
 COPY --from=build-fe /quickshare /quickshare
 WORKDIR /quickshare
 RUN /quickshare/scripts/build_exec.sh
